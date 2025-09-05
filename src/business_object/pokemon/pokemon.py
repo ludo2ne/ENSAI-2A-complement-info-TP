@@ -2,7 +2,6 @@ import copy
 
 from business_object.statistic import Statistic
 
-
 class Pokemon:
     """
     A Pokemon
