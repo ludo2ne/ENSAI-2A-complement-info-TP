@@ -1,5 +1,7 @@
 # ENSAI-2A-complement-info-TP
 
+DELETEMZE
+
 Source code for the practical exercises of the ENSAI course [Compléments d'informatique](https://ludo2ne.github.io/ENSAI-2A-Projet-info/).
 
 Authors : [Rémi Pépin](https://gitlab.com/remi2J/complement_info_ensai_2022_2023), Ludovic Deneuville
