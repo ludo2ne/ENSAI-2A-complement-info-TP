@@ -10,9 +10,9 @@ class Round:
     dealt_damage: int
     attack_description: str
 
-    def __str__(self):
+    def __str__(self) -> str:
         res = "Attacker : " + str(self.attacker.name)
         res += ", Defender : " + str(self.defender.name)
-        res += " --- " + str(self.attack_description)
+        res += " --- " + self.attack_description.format(pokemon=self.attacker)
         res += ", damages : " + str(self.dealt_damage)
         return res

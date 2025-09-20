@@ -1,5 +1,3 @@
-from typing import List
-
 from business_object.battle.round import Round
 from business_object.pokemon.abstract_pokemon import AbstractPokemon
 
@@ -10,11 +8,17 @@ class Battle:
     ) -> None:
         self.__first_monstie: AbstractPokemon = first_monstie
         self.__second_monstie: AbstractPokemon = second_monstie
-        self.__rounds: List[Round] = []
-        self.__winner: AbstractPokemon = None
+        self.__rounds: list[Round] = []
+        self.__winner: AbstractPokemon | None = None
         self.__final_phrase: str = ""
 
-    def add_round(self, attacker, defender, dealt_damage, attack_description):
+    def add_round(
+        self,
+        attacker: AbstractPokemon,
+        defender: AbstractPokemon,
+        dealt_damage: int,
+        attack_description: str
+    ) -> None:
         self.__rounds.append(
             Round(
                 attacker=attacker,
@@ -24,46 +28,38 @@ class Battle:
             )
         )
 
-    def __str__(self):
-        res = (
-            "Battle between "
-            + self.first_monstie.name
-            + " and "
-            + self.second_monstie.name
-            + "\n"
-        )
-        round_number = 0
-        for r in self.rounds:
-            round_number += 1
-            res += "Round " + str(round_number) + " : " + r.__str__() + "\n"
-
-        res += "Winner : " + self.winner.name
+    def __str__(self) -> str:
+        res = f"Battle between {self.first_monstie.name} and {self.second_monstie.name}\n"
+        for round_number, round in enumerate(self.rounds):
+            res += f"Round {round_number} : {round}\n"
+        if self.winner is not None:
+            res += f"Winner : {self.winner.name}"
         return res
 
     @property
-    def first_monstie(self):
+    def first_monstie(self) -> AbstractPokemon:
         return self.__first_monstie
 
     @property
-    def second_monstie(self):
+    def second_monstie(self) -> AbstractPokemon:
         return self.__second_monstie
 
     @property
-    def rounds(self):
+    def rounds(self) -> list[Round]:
         return self.__rounds
 
     @property
-    def winner(self):
+    def winner(self) -> AbstractPokemon | None:
         return self.__winner
 
     @winner.setter
-    def winner(self, value):
+    def winner(self, value: AbstractPokemon) -> None:
         self.__winner = value
 
     @property
-    def final_phrase(self):
+    def final_phrase(self) -> str:
         return self.__final_phrase
 
     @final_phrase.setter
-    def final_phrase(self, value):
+    def final_phrase(self, value: str) -> None:
         self.__final_phrase = value

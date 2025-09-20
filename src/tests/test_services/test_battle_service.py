@@ -11,7 +11,7 @@ from unittest import TestCase
 
 
 class TestBattleService(TestCase):
-    def test_resolve_battle(self):
+    def test_resolve_battle(self) -> None:
         # GIVEN
         pikachu = AttackerPokemon(
             level=10,
@@ -22,7 +22,7 @@ class TestBattleService(TestCase):
             common_attacks=[
                 SpecialFormulaAttack(
                     power=30,
-                    description="{pokemon} fait tomber la foudre sur son adversaire",
+                    description="{pokemon.name} fait tomber la foudre sur son adversaire",
                     name="Tonnerre",
                 )
             ],
@@ -37,7 +37,7 @@ class TestBattleService(TestCase):
             common_attacks=[
                 PhysicalFormulaAttack(
                     power=30,
-                    description="{pokemon} plaque le pokemon au sol",
+                    description="{pokemon.name} plaque le pokemon au sol",
                     name="body_slam",
                 )
             ],
@@ -53,12 +53,12 @@ class TestBattleService(TestCase):
         self.assertEqual(0, snorlax.hp_current)
 
     @patch.multiple(AbstractPokemon, __abstractmethods__=set())
-    def test_get_order_no_draw(self):
+    def test_get_order_no_draw(self) -> None:
         # GIVEN
         speed_pikachu = 50
         speed_charizard = 40
-        pikachu = AbstractPokemon(stat_current=Statistic(speed=speed_pikachu))
-        charizard = AbstractPokemon(stat_current=Statistic(speed=speed_charizard))
+        pikachu = AbstractPokemon(stat_current=Statistic(speed=speed_pikachu)) # type: ignore[abstract]
+        charizard = AbstractPokemon(stat_current=Statistic(speed=speed_charizard)) # type: ignore[abstract]
 
         battle_service = BattleService()
         random.seed(1)  # les deux nombres générés seront 8 et 46
@@ -71,12 +71,12 @@ class TestBattleService(TestCase):
         self.assertEqual(pikachu, second)
 
     @patch.multiple(AbstractPokemon, __abstractmethods__=set())
-    def test_get_order_draw(self):
+    def test_get_order_draw(self) -> None:
         # GIVEN
         speed_pikachu = 50
         speed_charizard = 22
-        pikachu = AbstractPokemon(stat_current=Statistic(speed=speed_pikachu))
-        charizard = AbstractPokemon(stat_current=Statistic(speed=speed_charizard))
+        pikachu = AbstractPokemon(stat_current=Statistic(speed=speed_pikachu)) # type: ignore[abstract]
+        charizard = AbstractPokemon(stat_current=Statistic(speed=speed_charizard)) # type: ignore[abstract]
 
         battle_service = BattleService()
         # les deux nombres générés seront 8 et 36 (draw), 48 and 4
@@ -89,16 +89,16 @@ class TestBattleService(TestCase):
         self.assertEqual(pikachu, first)
         self.assertEqual(charizard, second)
 
-    def test_choose_attack_1(self):
+    def test_choose_attack_1(self) -> None:
         # GIVEN
         tonnerre = SpecialFormulaAttack(
             power=30,
-            description="{pokemon} fait tomber la foudre sur son adversaire",
+            description="{pokemon.name} fait tomber la foudre sur son adversaire",
             name="Tonnerre",
         )
         vive_attaque = PhysicalFormulaAttack(
             power=35,
-            description="{pokemon} fonce sur l'ennemi si rapidement qu'on parvient à peine à le discerner.",
+            description="{pokemon.name} fonce sur l'ennemi si rapidement qu'on parvient à peine à le discerner.",
             name="Vive attaque",
         )
         pikachu = AttackerPokemon(
@@ -113,16 +113,16 @@ class TestBattleService(TestCase):
         # THEN
         self.assertEqual(tonnerre, choosen_attack)
 
-    def test_choose_attack_special_attack(self):
+    def test_choose_attack_special_attack(self) -> None:
         # GIVEN
         tonnerre = SpecialFormulaAttack(
             power=30,
-            description="{pokemon} fait tomber la foudre sur son adversaire",
+            description="{pokemon.name} fait tomber la foudre sur son adversaire",
             name="Tonnerre",
         )
         vive_attaque = PhysicalFormulaAttack(
             power=35,
-            description="{pokemon} fonce sur l'ennemi si rapidement qu'on parvient à peine à le discerner.",
+            description="{pokemon.name} fonce sur l'ennemi si rapidement qu'on parvient à peine à le discerner.",
             name="Vive attaque",
         )
         pikachu = AttackerPokemon(
@@ -136,3 +136,8 @@ class TestBattleService(TestCase):
 
         # THEN
         self.assertEqual(pikachu.special_attack, choosen_attack)
+
+
+if __name__ == "__main__":
+    import pytest
+    pytest.main([__file__])
